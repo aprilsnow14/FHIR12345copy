@@ -101,7 +101,7 @@
     </section>
 
     <section>
-      <h2>Historical Blood Glucose Summary</h2>
+      <h2>Blood Glucose Monitoring Summary</h2>
 
       <p id="glucose-summary"></p>
 
@@ -293,73 +293,154 @@
     });
   }
 
-  // Generate Historical Blood Glucose Summary.
+  // Generate Blood Glucose Monitoring Summary.
 
   function createGlucoseSummary(records) {
 
-    const glucoseRecords = records.filter(function(record) {
-      return record.code === "2339-0";
+  const glucoseRecords = records.filter(function(record) {
+    return record.code === "2339-0";
+  });
+
+  const today = new Date();
+
+  // Define the past seven days, including today.
+  const startDate = new Date(today);
+  startDate.setDate(today.getDate() - 6);
+  startDate.setHours(0, 0, 0, 0);
+
+  const endDate = new Date(today);
+  endDate.setHours(23, 59, 59, 999);
+
+  // Find glucose records within the past seven days.
+  const recentRecords = glucoseRecords.filter(function(record) {
+    if (!record.date) return false;
+
+    const date = new Date(record.date);
+
+    return date >= startDate && date <= endDate;
+  });
+
+  // Find historical records before the seven-day period.
+  const historicalRecords = glucoseRecords.filter(function(record) {
+    if (!record.date) return false;
+
+    return new Date(record.date) < startDate;
+  });
+
+  // Format dates for display.
+  const formatDate = function(date) {
+    return date.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
     });
+  };
 
-    const today = new Date();
+  // Create the seven-day date range.
+  const dateRange =
+    formatDate(startDate) + " to " + formatDate(endDate);
 
+  let summary = "";
+
+  // Part 1: Recent monitoring data.
+  if (recentRecords.length === 0) {
+
+    summary +=
+      "Past Seven Days: No blood glucose measurements " +
+      "were available from " + dateRange + ". ";
+
+  } else {
+
+    summary +=
+      "Past Seven Days: " +
+      recentRecords.length +
+      " blood glucose measurement(s) were available " +
+      "from " + dateRange + ". ";
+
+    // Identify dates with no recorded measurements.
     const missingDates = [];
-    const outsideRangeDates = [];
 
     for (let i = 0; i < 7; i++) {
 
-      const date = new Date(today);
+      const date = new Date(startDate);
+      date.setDate(startDate.getDate() + i);
 
-      date.setDate(today.getDate() - i);
-
-      const dateString = date.toLocaleDateString("en-CA");
-
-      const dailyRecords = glucoseRecords.filter(function(record) {
-
-        if (!record.date) return false;
-
-        return new Date(record.date)
-          .toLocaleDateString("en-CA") === dateString;
+      const hasRecord = recentRecords.some(function(record) {
+        return new Date(record.date).toDateString() ===
+               date.toDateString();
       });
 
-      if (!dailyRecords.length) {
-
-        missingDates.push(dateString);
-
-      } else {
-
-        const outsideRange = dailyRecords.some(function(record) {
-
-          return record.value < glucoseLow ||
-                 record.value > glucoseHigh;
-        });
-
-        if (outsideRange) {
-          outsideRangeDates.push(dateString);
-        }
+      if (!hasRecord) {
+        missingDates.push(formatDate(date));
       }
     }
 
-    let summary = "";
-
     summary +=
-      "Dates without recorded blood glucose measurements: " +
+      "Dates without recorded measurements: " +
       (missingDates.length
         ? missingDates.join(", ")
         : "None") +
       ". ";
 
-    summary +=
-      "Dates with blood glucose measurements outside " +
-      "the demonstration thresholds: " +
-      (outsideRangeDates.length
-        ? outsideRangeDates.join(", ")
-        : "None") +
-      ".";
+    // Check demonstration thresholds only for mg/dL.
+    const comparableRecords = recentRecords.filter(function(record) {
+      return record.unit === "mg/dL" &&
+             Number.isFinite(Number(record.value));
+    });
 
-    document.getElementById("glucose-summary").textContent =
-      summary;
+    const outsideRange = comparableRecords.filter(function(record) {
+      return Number(record.value) < glucoseLow ||
+             Number(record.value) > glucoseHigh;
+    });
+
+    if (comparableRecords.length === 0) {
+
+      summary +=
+        "Glucose threshold comparison was not performed " +
+        "because no measurements with supported units were available. ";
+
+    } else {
+
+      summary +=
+        outsideRange.length +
+        " measurement(s) were outside the predefined " +
+        "demonstration thresholds. ";
+    }
   }
+
+  // Part 2: Historical data.
+  if (historicalRecords.length > 0) {
+
+    historicalRecords.sort(function(a, b) {
+      return new Date(b.date) - new Date(a.date);
+    });
+
+    const latestHistoricalDate =
+      formatDate(new Date(historicalRecords[0].date));
+
+    summary +=
+      "Historical Data: Older blood glucose measurements " +
+      "are available for review. " +
+      "The most recent historical record was dated " +
+      latestHistoricalDate + ". ";
+
+  } else {
+
+    summary +=
+      "Historical Data: No older blood glucose " +
+      "measurements were available. ";
+  }
+
+  // Part 3: Clinical interpretation.
+  summary +=
+    "Clinical Note: The absence of recent records does not " +
+    "necessarily mean the patient did not monitor their " +
+    "blood glucose. Current glucose status cannot be " +
+    "determined from the available data alone.";
+
+  document.getElementById("glucose-summary").textContent =
+    summary;
+}
 
   // Format patient name.
 
