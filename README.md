@@ -384,7 +384,7 @@ It does not implement patient-facing IPS sharing, SMART Health Links, or QR-base
 
 ## Demonstration Video
 
-**YouTube Link:** [Insert URL after recording]
+**YouTube Link:** [https://youtu.be/lXc13fQZ0sQ]
 
 The demonstration video will cover:
 
