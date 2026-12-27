@@ -26,11 +26,11 @@ This application is intended for educational demonstration using synthetic patie
 
 ## Launch Instructions
 
-**Application URL:** https://aprilsnow14.github.io/Smart-App-2_copy/
+**Application URL:** https://aprilsnow14.github.io/FHIR12345copy/
 
-**SMART Launch URL:** https://aprilsnow14.github.io/Smart-App-2_copy/launch.html
+**SMART Launch URL:** https://aprilsnow14.github.io/FHIR12345copy/launch.html
 
-**GitHub Repository:** https://github.com/aprilsnow14/Smart-App-2_copy
+**GitHub Repository:** https://github.com/aprilsnow14/FHIR12345copy
 
 ### Steps to Launch
 
