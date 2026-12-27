@@ -4,11 +4,9 @@
 
 ## Overview
 
-The Diabetes Home Monitoring Record Viewer is a SMART on FHIR application designed to help nurses review home monitoring data from patients with diabetes.
+The Diabetes Home Monitoring Record Viewer is a SMART on FHIR application designed for nurses caring for patients with diabetes. It allows nurses to review patients' home monitoring data, including blood glucose, blood pressure, heart rate, body weight, and other vital signs, retrieved from a FHIR sandbox.
 
-The app retrieves patient information and available measurements, including blood glucose, blood pressure, heart rate, body weight, and other vital signs, from a FHIR sandbox.
-
-It also generates a historical blood glucose summary and shows which dates over the past week are missing recorded measurements.
+The app also generates a historical blood glucose summary and identifies dates without recorded blood glucose measurements during the past seven days.
 
 This application is intended for educational demonstration using synthetic patient data.
 
