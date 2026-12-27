@@ -8,7 +8,7 @@ The Diabetes Home Monitoring Record Viewer is a SMART on FHIR application design
 
 The app retrieves patient information and available measurements, including blood glucose, blood pressure, heart rate, body weight, and other vital signs, from a FHIR sandbox.
 
-It also generates a seven-day blood glucose summary identifying dates without recorded measurements and dates with values outside predefined demonstration thresholds.
+It also generates a historical blood glucose summary and shows which dates over the past week are missing recorded measurements.
 
 This application is intended for educational demonstration using synthetic patient data.
 
@@ -18,7 +18,7 @@ This application is intended for educational demonstration using synthetic patie
 
 | File | Purpose |
 |---|---|
-| `index.html` | Displays patient information, home monitoring records, and a seven-day blood glucose summary. Completes SMART authorization using `FHIR.oauth2.ready()`. |
+| `index.html` | Displays patient information, home monitoring records, and a historical blood glucose summary. Completes SMART authorization using `FHIR.oauth2.ready()`. |
 | `launch.html` | Starts SMART standalone authorization using `FHIR.oauth2.authorize()`. |
 | `health.html` | Checks whether GitHub Pages static hosting is working. |
 | `.nojekyll` | Allows GitHub Pages to serve the files without Jekyll processing. |
