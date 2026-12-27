@@ -28,14 +28,17 @@ This application is intended for educational demonstration using synthetic patie
 
 ## Launch Instructions
 
-### Application URLs
+**Application URL:** https://aprilsnow14.github.io/Smart-App-2_copy/
 
-| Page | URL |
-|---|---|
-| Application | https://aprilsnow14.github.io/Smart-App-2_copy/ |
-| SMART Launch | https://aprilsnow14.github.io/Smart-App-2_copy/launch.html |
-| Health Check | https://aprilsnow14.github.io/Smart-App-2_copy/health.html |
-| GitHub Repository | https://github.com/aprilsnow14/Smart-App-2_copy |
+**SMART Launch URL:** https://aprilsnow14.github.io/Smart-App-2_copy/launch.html
+
+**GitHub Repository:** https://github.com/aprilsnow14/Smart-App-2_copy
+
+### Steps to Launch
+
+1. Open the SMART Launch URL.
+2. Complete the SMART Health IT R4 sandbox authorization.
+3. After authorization, the app displays the patient's available home monitoring records.
 
 *These are the expected GitHub Pages URLs and must be verified after deployment.*
 
@@ -59,9 +62,9 @@ The application uses a patient standalone launch to demonstrate authorized acces
 3. Complete the sandbox's patient authorization process.
 4. After authorization, the browser returns to `index.html`.
 5. The application retrieves the authorized patient's information and available Observation resources.
-6. Review the home monitoring records and seven-day blood glucose summary.
+6. Review the home monitoring records and historical blood glucose summary.
 
-**Expected Result:** The application displays patient information, available home monitoring measurements, and a seven-day blood glucose summary.
+**Expected Result:** The application displays patient information, available home monitoring measurements, and a historical blood glucose summary.
 
 ---
 
@@ -111,7 +114,7 @@ Displays available measurements, including:
 
 Each record includes the measurement value, unit, and date when available.
 
-**3. Seven-Day Blood Glucose Summary**
+**3. Historical Blood Glucose Summary**
 
 Identifies:
 
@@ -128,7 +131,7 @@ The main changes include:
 
 1. Reorganizing FHIR Observation data into home monitoring records.
 2. Displaying relevant measurements with values, units, and dates.
-3. Adding a seven-day blood glucose summary.
+3. Adding a historical blood glucose summary.
 4. Removing International Patient Summary and SMART Health Link functionality.
 
 ---
@@ -177,7 +180,7 @@ The application:
 3. Identifies relevant measurements using LOINC codes.
 4. Extracts measurement values, units, and dates.
 5. Sorts records by measurement date.
-6. Generates a seven-day blood glucose summary.
+6. Generates a historical blood glucose summary.
 
 ### LOINC Codes
 
@@ -312,7 +315,7 @@ The SMART JavaScript client handles the underlying OAuth exchange.
 
 The application displays available measurements with their values, units, and dates.
 
-### Seven-Day Blood Glucose Summary
+### Historical Blood Glucose Summary
 
 The application identifies:
 
@@ -365,7 +368,7 @@ Passwords, access tokens, and other sensitive credentials should not be included
 - Missing records do not necessarily mean measurements were not performed.
 - The application does not support direct patient data entry.
 - The application does not integrate directly with home monitoring devices.
-- The seven-day blood glucose summary uses predefined demonstration thresholds.
+- The historical blood glucose summary uses predefined demonstration thresholds.
 - The application does not provide automated clinical alerts, diagnoses, or treatment recommendations.
 - The current launch demonstrates patient-authorized access rather than a production nursing EHR workflow.
 
