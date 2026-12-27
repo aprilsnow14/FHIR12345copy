@@ -278,7 +278,7 @@
 
       const value = document.createElement("td");
       value.textContent =
-        record.value + " " + record.unit;
+      Number(record.value).toFixed(1) + " " + record.unit;
 
       const date = document.createElement("td");
       date.textContent = record.date
